@@ -1,6 +1,6 @@
 # Dataset Quality Checker
 
-A Python & Streamlit web application to upload CSV or Excel datasets, preview data, run automated data quality checks, view findings on a dashboard, and export downloadable reports without modifying the original dataset.
+A Python & Streamlit web application to upload tabular datasets (CSV, TSV, Excel, JSON, JSONL, XML, SQLite), preview data, run automated data quality checks, view findings on a dashboard, and export downloadable reports without modifying the original dataset.
 
 ## Core Checks
 - **Missing Values:** Count and percentage of missing values per column.
@@ -20,7 +20,7 @@ dataset-quality-checker/
 ├── main.py                  # Optional command-line runner
 ├── modules/
 │   ├── __init__.py
-│   ├── data_loader.py       # CSV / Excel loading
+│   ├── data_loader.py       # Multi-format dataset loading
 │   ├── basic_checks.py      # Missing values & duplicates
 │   ├── advanced_checks.py   # Data type inconsistencies & outliers
 │   └── report_generator.py  # Combined report & exports

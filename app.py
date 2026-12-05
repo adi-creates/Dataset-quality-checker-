@@ -4,8 +4,10 @@ import streamlit as st
 
 from modules.advanced_checks import check_types_and_outliers
 from modules.basic_checks import check_missing_and_duplicates
-from modules.data_loader import load_dataset
+from modules.data_loader import SUPPORTED_EXTENSIONS, load_dataset
 from modules.report_generator import generate_report
+
+UPLOAD_TYPES = [ext.lstrip(".") for ext in SUPPORTED_EXTENSIONS]
 
 
 def main() -> None:
@@ -13,15 +15,16 @@ def main() -> None:
     st.set_page_config(page_title="Dataset Quality Checker", layout="wide")
     st.title("Dataset Quality Checker")
     st.write(
-        "Upload a CSV or Excel dataset to preview its contents, run automated "
-        "quality checks (missing values, duplicates, data types, and outliers), "
-        "and download a quality report."
+        "Upload a dataset (CSV, TSV, Excel, JSON, JSONL, XML, or SQLite) to "
+        "preview its contents, run automated quality checks (missing values, "
+        "duplicates, data types, and outliers), and download a quality report."
     )
 
-    uploaded_file = st.file_uploader("Upload a dataset", type=["csv", "xlsx"])
+    uploaded_file = st.file_uploader("Upload a dataset", type=UPLOAD_TYPES)
 
     if uploaded_file is None:
-        st.info("Upload a `.csv` or `.xlsx` file to get started.")
+        formatted_types = ", ".join(f"`.{ext}`" for ext in UPLOAD_TYPES)
+        st.info(f"Upload a supported dataset ({formatted_types}) to get started.")
         return
 
     try:
