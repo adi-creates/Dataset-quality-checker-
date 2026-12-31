@@ -165,3 +165,62 @@ Users receive:
 | **6** | FastAPI integration |
 | **7** | Dashboard development |
 | **8** | Report generation and testing |
+
+---
+
+## Setup & Running Locally
+
+### Prerequisites
+- **Python 3.10+** (with `venv`)
+- **Node.js 18+** and **npm**
+
+### 1. Backend Setup (FastAPI)
+
+From the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+```
+
+Start the FastAPI server (runs on `http://127.0.0.1:8000`, Swagger docs at `http://127.0.0.1:8000/docs`):
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+Run the backend unit and API tests:
+
+```bash
+pytest backend/tests -v
+```
+
+> **Note:** `backend/main.py` connects Members 1, 2, and 3 modules via lazy imports. Check `GET http://127.0.0.1:8000/api/health` to see which teammate modules are currently integrated.
+
+### 2. Frontend Setup (React + TypeScript)
+
+In a separate terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. Vite proxies `/api` requests to `http://127.0.0.1:8000` (override with `VITE_API_BASE_URL` if needed).
+
+To type-check and create a production build:
+
+```bash
+npm run build
+```
+
+### 3. API Endpoints
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Health check and teammate module integration status |
+| `POST` | `/api/analyze` | Upload a CSV/Excel file (`multipart/form-data`) with optional `domain` |
+| `GET` | `/api/analysis/{analysis_id}` | Fetch a stored analysis result |
+| `POST` | `/api/analysis/{analysis_id}/confirm-semantics` | Save confirmed column meanings and optionally run domain rules |
+| `GET` | `/api/analysis/{analysis_id}/report?format=csv\|excel\|pdf` | Download the generated quality report |
