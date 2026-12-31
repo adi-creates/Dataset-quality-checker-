@@ -1,0 +1,11 @@
+order_id,customer_id,product_id,quantity,unit_price,currency,order_status,order_total
+1001,C001,P101,2,250,INR,Delivered,500
+1002,C002,P102,1,500,INR,Pending,500
+1003,,P103,3,100,INR,Shipped,300
+1004,C004,P104,-2,150,INR,Delivered,-300
+1005,C005,P105,1,-50,INR,Returned,-50
+1005,C005,P105,1,-50,INR,Returned,-50
+1006,C006,P106,1,200,USD,Unknown,250
+1007,   ,P107,2,300,INR,Delivered,600
+1008,C008,P108,two,250,INR,Pending,500
+1009,C009,P109,1,50000,INR,Delivered,50000
